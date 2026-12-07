@@ -60,8 +60,17 @@ try:
             d.text((6, 6), f"{t:6.2f}s", fill="yellow")
             sheet.paste(im, ((k % 6) * w, (k // 6) * h))
         sheet.save(os.path.join(out, f"sheet_{s // per + 1:02d}.jpg"), quality=85)
-except ImportError:
-    print("Pillow missing: frames saved, no contact sheets (pip install pillow)")
+except ImportError:  # no Pillow: let ffmpeg tile the frames instead (no timestamps on the frames)
+    per = 30
+    for s in range(0, len(shots), per):
+        lst = os.path.join(out, f"_sheet{s // per}.txt")
+        with open(lst, "w") as f:
+            for _, p in shots[s:s + per]:
+                f.write("file '" + os.path.abspath(p).replace(os.sep, "/") + "'\n")
+        run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-vf", "tile=6x5", "-frames:v", "1",
+             os.path.join(out, f"sheet_{s // per + 1:02d}.jpg")])
+        os.remove(lst)
+    print("Pillow missing: contact sheets made with ffmpeg (times are in the frame file names)")
 
 # 5) transcript: captions first, Whisper as a fallback
 srt = next((os.path.join(out, f) for f in os.listdir(out) if f.endswith(".srt")), None)
