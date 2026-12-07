@@ -4,7 +4,7 @@
 They work in Google Antigravity, Claude Code and other agents that read `SKILL.md` files.
 No Blender, no After Effects and no graphics card needed.
 
-Made by **AIVZA**. Watch how to use it: [AIVZA on YouTube](https://www.youtube.com/channel/UCQbynLeXpzu_2AysvKvLLdQ)
+Made by **AIVZA**. Watch the video: [AI 3D Animation for Free: Copy Any Viral Style](https://www.youtube.com/watch?v=Dzj5Qn0BHCU) · [AIVZA on YouTube](https://www.youtube.com/channel/UCQbynLeXpzu_2AysvKvLLdQ)
 
 | # | Skill | What it does |
 |---|---|---|
