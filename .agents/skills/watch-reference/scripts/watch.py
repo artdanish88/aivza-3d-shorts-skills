@@ -19,8 +19,11 @@ def run(cmd, **kw):
 if os.path.exists(src):
     shutil.copy(src, video)
 else:
-    r = run([sys.executable, "-m", "yt_dlp", "-q", "-f", "bv*[height<=1080]+ba/b", "--merge-output-format", "mp4",
-             "--write-auto-subs", "--sub-langs", "en.*", "--convert-subs", "srt", "-o", os.path.join(out, "video.%(ext)s"), src])
+    opts = ["-q", "-f", "bv*[height<=1080]+ba/b", "--merge-output-format", "mp4", "--write-auto-subs", "--sub-langs", "en.*",
+            "--convert-subs", "srt", "--ignore-errors", "-o", os.path.join(out, "video.%(ext)s"), src]
+    # the yt-dlp program if it is on PATH, otherwise the Python module
+    exe = shutil.which("yt-dlp")
+    r = run(([exe] if exe else [sys.executable, "-m", "yt_dlp"]) + opts)
     if not os.path.exists(video):
         sys.exit("download failed - install yt-dlp (pip install yt-dlp) or pass a local file\n" + r.stderr[-400:])
 
